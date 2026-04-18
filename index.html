@@ -3860,12 +3860,16 @@ function App() {
     return result;
   }, [section, filters, favs, cityFilter, distanceFilter]);
 
-  // Para contagens nas abas, respeitar o cityFilter
+  // Para contagens nas abas, respeitar o cityFilter E o distanceFilter
   const placesInCity = useMemo(() => {
-    if (cityFilter === 'roma') return places.filter(p => p.city === 'roma');
-    if (cityFilter === 'puglia') return places.filter(p => p.city === 'puglia' || p.city === 'matera' || p.city === 'arredores');
-    return places;
-  }, [cityFilter]);
+    let result = places;
+    if (cityFilter === 'roma') result = result.filter(p => p.city === 'roma');
+    else if (cityFilter === 'puglia') result = result.filter(p => p.city === 'puglia' || p.city === 'matera' || p.city === 'arredores');
+    if (distanceFilter === 'h1') result = result.filter(p => typeof p.drive === 'number' && p.drive <= 60);
+    else if (distanceFilter === 'h2') result = result.filter(p => typeof p.drive === 'number' && p.drive > 60 && p.drive <= 120);
+    else if (distanceFilter === 'h3') result = result.filter(p => typeof p.drive === 'number' && p.drive > 120 && p.drive <= 180);
+    return result;
+  }, [cityFilter, distanceFilter]);
 
   const sectionIntros = {
     all: { eyebrow: 'Duas semanas, dois mundos', title: 'Roma & Puglia pra vocês', desc: 'Uma semana na capital do Império, uma semana no sul que o resto da Itália esqueceu. Filtrem, favoritem, sigam seu ritmo.' },
